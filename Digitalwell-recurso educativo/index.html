@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DigiWell — Bienestar Digital</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!--Yeison humberto sandoval sanchez------cod 213026_7 -->
+<!--Opción 2: Recurso educativo multimedia para el bienestar digital:
+Un recurso educativo interactivo diseñado para ayudar a estudiantes universitarios a comprender el bienestar digital, hábitos saludables en línea, ciberseguridad y gestión del tiempo.
+Requisitos del Cliente:
+• Al menos 5 módulos temáticos principales, cada uno con 2 subsecciones.
+• Cada subsección debe incluir:
+o Información real respaldada por fuentes institucionales o académicas
+o Imágenes, ilustraciones o clips cortos
+• Incluir al menos un elemento interactivo (quiz, slider, tarjetas clicables).
+• Debe ser exportable y compatible con la web (HTML, CSS, JavaScript).
+• La aplicación debe ofrecer todos los contenidos en inglés y español.
+Por ser una aplicación web, debe presentarse en una URL pública, la cual tenga acceso libre y sin registros para interactuar con ella. -->
+
+
+  <!-- CUSTOM CURSOR -->
+  <div id="cursor"><div id="cursorDot"></div></div>
+  <div id="cursorTrail"></div>
+
+  <!-- CANVAS PARTICLES -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise-overlay"></div>
+
+  <!-- ══ LOADER ══ -->
+  <div id="loader">
+    <div class="loader-content">
+      <svg class="loader-ring" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="40" class="ring-track"/>
+        <circle cx="50" cy="50" r="40" class="ring-fill" id="loaderRing"/>
+      </svg>
+      <div class="loader-logo">DW</div>
+      <p class="loader-label">Cargando experiencia...</p>
+    </div>
+  </div>
+
+  <!-- ══ NAV ══ -->
+  <nav id="nav">
+    <div class="nav-left">
+      <div class="nav-logo">
+        <div class="logo-gem"></div>
+        <span>DigiWell</span>
+      </div>
+    </div>
+    <div class="nav-center" id="navLinks">
+      <a href="#hero" data-i18n="nav_home">Inicio</a>
+      <a href="#modules" data-i18n="nav_modules">Módulos</a>
+      <a href="#quiz" data-i18n="nav_quiz">Quiz</a>
+      <a href="#refs" data-i18n="nav_refs">Fuentes</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-pill">
+        <button class="lbtn active" data-lang="es">ES</button>
+        <div class="lang-slider"></div>
+        <button class="lbtn" data-lang="en">EN</button>
+      </div>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="pill-badge" data-i18n="hero_badge">
+        <span class="pill-dot"></span>
+        Recurso Educativo Universitario
+      </div>
+      <h1 class="hero-h1">
+        <span class="line-wrap"><span class="line-inner" data-i18n="h1_l1">Vive digital,</span></span>
+        <span class="line-wrap"><span class="line-inner gradient-text" data-i18n="h1_l2">vive bien.</span></span>
+      </h1>
+      <p class="hero-p" data-i18n="hero_p">
+        5 módulos interactivos sobre bienestar mental, ciberseguridad, gestión del tiempo, huella digital y comunicación sana. Respaldados por fuentes académicas internacionales.
+      </p>
+      <div class="hero-ctas">
+        <a href="#modules" class="cta-main magnetic" data-i18n="cta_main">
+          <span>Explorar módulos</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#quiz" class="cta-ghost magnetic" data-i18n="cta_quiz">Hacer quiz →</a>
+      </div>
+      <div class="hero-counters">
+        <div class="counter-item">
+          <span class="counter-num" data-target="5">0</span>
+          <span class="counter-label" data-i18n="cnt_mod">Módulos</span>
+        </div>
+        <div class="counter-div"></div>
+        <div class="counter-item">
+          <span class="counter-num" data-target="18">0</span>
+          <span class="counter-label" data-i18n="cnt_ref">Referencias</span>
+        </div>
+        <div class="counter-div"></div>
+        <div class="counter-item">
+          <span class="counter-num" data-target="8">0</span>
+          <span class="counter-label" data-i18n="cnt_q">Preguntas</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="orb-container">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+        <div class="hero-card glass-card floating">
+          <div class="hc-top">
+            <div class="hc-avatar">🧠</div>
+            <div class="hc-badge green">Activo</div>
+          </div>
+          <div class="hc-title">Bienestar Mental</div>
+          <div class="hc-bar-row">
+            <div class="hc-bar-label">Progreso</div>
+            <div class="hc-bar-val">72%</div>
+          </div>
+          <div class="hc-bar-track"><div class="hc-bar-fill" style="width:72%"></div></div>
+        </div>
+        <div class="hero-card-sm glass-card float2">
+          <div class="hcs-icon">🔒</div>
+          <div class="hcs-text">Ciberseguridad</div>
+          <div class="hcs-stars">★★★★☆</div>
+        </div>
+        <div class="hero-card-pill glass-card float3">
+          <span>⏱️</span><span data-i18n="pill_focus">Modo Enfoque ON</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-hint">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span data-i18n="scroll_hint">Desplázate</span>
+    </div>
+  </section>
+
+  <!-- ══ MARQUEE ══ -->
+  <div class="marquee-wrap">
+    <div class="marquee-inner" id="marqueeInner"></div>
+  </div>
+
+  <!-- ══ MODULES ══ -->
+  <section id="modules">
+    <div class="section-label reveal-up" data-i18n="sec_modules">◈ Módulos Temáticos</div>
+    <h2 class="section-h2 reveal-up" data-i18n="sec_modules_h">Explora el contenido</h2>
+
+    <!-- Sidebar tabs + panel layout -->
+    <div class="mod-layout">
+      <div class="mod-sidebar">
+        <div class="mod-tab active" data-m="0">
+          <div class="mt-icon">🧠</div>
+          <div class="mt-info">
+            <div class="mt-num">01</div>
+            <div class="mt-name" data-i18n="m1">Bienestar Mental</div>
+          </div>
+          <div class="mt-arrow">→</div>
+        </div>
+        <div class="mod-tab" data-m="1">
+          <div class="mt-icon">🔒</div>
+          <div class="mt-info">
+            <div class="mt-num">02</div>
+            <div class="mt-name" data-i18n="m2">Ciberseguridad</div>
+          </div>
+          <div class="mt-arrow">→</div>
+        </div>
+        <div class="mod-tab" data-m="2">
+          <div class="mt-icon">⏱️</div>
+          <div class="mt-info">
+            <div class="mt-num">03</div>
+            <div class="mt-name" data-i18n="m3">Gestión del Tiempo</div>
+          </div>
+          <div class="mt-arrow">→</div>
+        </div>
+        <div class="mod-tab" data-m="3">
+          <div class="mt-icon">🌐</div>
+          <div class="mt-info">
+            <div class="mt-num">04</div>
+            <div class="mt-name" data-i18n="m4">Huella Digital</div>
+          </div>
+          <div class="mt-arrow">→</div>
+        </div>
+        <div class="mod-tab" data-m="4">
+          <div class="mt-icon">💬</div>
+          <div class="mt-info">
+            <div class="mt-num">05</div>
+            <div class="mt-name" data-i18n="m5">Comunicación Sana</div>
+          </div>
+          <div class="mt-arrow">→</div>
+        </div>
+      </div>
+
+      <div class="mod-panel-area" id="modPanelArea"></div>
+    </div>
+  </section>
+
+  <!-- ══ QUIZ ══ -->
+  <section id="quiz">
+    <div class="quiz-aurora"></div>
+    <div class="section-label reveal-up" data-i18n="sec_quiz">◈ Elemento Interactivo</div>
+    <h2 class="section-h2 reveal-up" data-i18n="sec_quiz_h">Quiz de Bienestar Digital</h2>
+    <p class="section-sub reveal-up" data-i18n="sec_quiz_p">Pon a prueba tu conocimiento sobre hábitos digitales saludables.</p>
+    <div class="quiz-wrapper" id="quizWrapper"></div>
+  </section>
+
+  <!-- ══ REFERENCES ══ -->
+  <section id="refs">
+    <div class="section-label reveal-up" data-i18n="sec_refs">◈ Fuentes Académicas</div>
+    <h2 class="section-h2 reveal-up" data-i18n="sec_refs_h">Referencias</h2>
+    <p class="section-sub reveal-up" data-i18n="sec_refs_p">Información validada por organismos e instituciones de reconocimiento internacional.</p>
+    <div class="refs-grid" id="refsGrid"></div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="footer-glow"></div>
+    <div class="footer-logo"><div class="logo-gem"></div><span>DigiWell</span></div>
+    <p class="footer-desc" data-i18n="footer_desc">Recurso educativo multimedia para el bienestar digital universitario.</p>
+    <div class="footer-line"></div>
+    <p class="footer-copy">2026 · DigiWell · <span data-i18n="footer_edu">Uso educativo libre</span></p>
+    <p class="footer-copy">Desarrollado por yeison sandoval</p>
+  </footer>
+
+  <!-- SCROLL TOP -->
+  <button class="back-top" id="backTop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="app.js"></script>
+</body>
+</html>
